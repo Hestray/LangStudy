@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using static Constants;
+﻿using static Constants;
 
 namespace LangStudy {
 	internal class Initializer {
 		StreamReader configFile;
-		internal string		 outputDir { get; private set; }
-		internal string		 configDir { get; private set; } // TEMPORARY
-		internal string[] LineContent { get; private set;  }
+		internal string outputDir { get; private set; }
+		internal string configDir { get; private set; } // TEMPORARY
+		internal string[] LineContent { get; private set; }
 
 
 		public Initializer() { ReadConfig(); }
@@ -24,10 +17,11 @@ namespace LangStudy {
 			{
 				outputDir = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName;
 				configDir = Path.Combine(outputDir, Constants.ConfigPath);
-				configFile		= new StreamReader(configDir);
+				configFile = new StreamReader(configDir);
 			} catch (Exception e)
 			{
 				// TODO: handle
+				return;
 			}
 
 			var content = configFile.ReadToEnd();
@@ -42,10 +36,10 @@ namespace LangStudy {
 
 			LineContent = listLineContent.ToArray();
 		}
-	}
 
-	private void Reset()
-	{
-		// TODO: put everything to default values
+		private void Reset()
+		{
+			// TODO: put everything to default values
+		}
 	}
 }
