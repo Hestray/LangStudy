@@ -3,11 +3,60 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="using:LangStudy"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="450"
         x:Class="LangStudy.ConfigWindow"
         x:DataType="local:ConfigWindow"
-        Title="ConfigWindow">
-  <TextBlock x:Name="ContentTextBlock"
-             TextWrapping="Wrap">
-  </TextBlock>
+        Title="ConfigWindow"
+        Width="500"
+        Height="450">
+    <DockPanel>
+        <!-- for debug purposes -->
+        <TextBlock x:Name="ContentTextBlock"
+                    TextWrapping="Wrap">
+        </TextBlock>
+        <!-- end debug -->
+
+        <TextBlock
+            DockPanel.Dock="Top"
+            FontSize="20"
+            FontWeight="700"
+            HorizontalAlignment="Center"
+            Margin="22">
+            Settings
+        </TextBlock>
+        <Grid DockPanel.Dock="Top"
+              RowSpacing="20"
+              ColumnSpacing="80"
+              ColumnDefinitions="150,225"
+              RowDefinitions="auto,auto">
+            
+            <TextBlock
+                Grid.Row="0" Grid.Column="0"
+                Padding="30 0"
+                VerticalAlignment="Center">
+                Type of block
+            </TextBlock>
+            <ComboBox
+                Grid.Row="0" Grid.Column="1"
+                Width="225"
+                x:Name="blockTypeChoice">
+            </ComboBox>
+
+            <TextBlock
+                Grid.Row="1" Grid.Column="0"
+                Padding="30 0"
+                VerticalAlignment="Center">
+                Time
+            </TextBlock>
+            <NumericUpDown
+                Grid.Row="1" Grid.Column="1"
+                Width="225"
+                HorizontalContentAlignment="Center"
+                Value="{Binding Time}"
+                Minimum="1"
+                Maximum="16"
+                Increment="1">
+            </NumericUpDown>
+        </Grid>
+    </DockPanel>
 </Window>
